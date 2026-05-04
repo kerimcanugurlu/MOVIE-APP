@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">Movie<span>App</span></div>
+      <p class="tagline">Discover movies, save favorites, and explore details.</p>
+    </div>
+
+    <form id="search-form" class="search-bar">
+      <input id="search-input" type="search" placeholder="Search movies..." aria-label="Search movies" />
+      <button type="submit">Search</button>
+    </form>
+
+    <div class="filter-panel">
+      <button type="button" class="filters-button">
+        Filters <span id="filter-count" class="filter-badge">0</span>
+      </button>
+      <div class="filter-controls">
+        <label class="filter-item">
+          <span>Genre</span>
+          <select id="genre-select">
+            <option value="">All genres</option>
+          </select>
+        </label>
+        <label class="filter-item">
+          <span>Min Rating</span>
+          <div class="range-row">
+            <input id="rating-range" type="range" min="0" max="10" step="0.5" value="0" />
+            <span id="rating-value">0</span>
+          </div>
+        </label>
+        <label class="filter-item">
+          <span>Year from</span>
+          <input id="year-from" type="number" min="1900" max="2100" placeholder="From" />
+        </label>
+        <label class="filter-item">
+          <span>to</span>
+          <input id="year-to" type="number" min="1900" max="2100" placeholder="To" />
+        </label>
+        <label class="filter-item">
+          <span>Sort</span>
+          <select id="sort-select">
+            <option value="popularity">Popularity</option>
+            <option value="rating">Rating (high to low)</option>
+            <option value="release">Release Date (newest)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section id="home-page">
+      <section class="hero-panel">
+        <div>
+          <h1>Find your next favorite movie.</h1>
+          <p>Browse popular titles, save favorites, and see details in a sleek responsive interface.</p>
+        </div>
+      </section>
+
+      <div class="category-tabs" id="category-tabs">
+        <button class="category-tab active" data-endpoint="/movie/popular">Popular</button>
+        <button class="category-tab" data-endpoint="/movie/top_rated">Top Rated</button>
+        <button class="category-tab" data-endpoint="/movie/upcoming">Upcoming</button>
+        <button class="category-tab" data-endpoint="/movie/now_playing">Now Playing</button>
+      </div>
+
+      <section class="status-row">
+        <div id="status-message" class="status-message"></div>
+        <div class="section-controls">
+          <button id="clear-search" class="ghost-btn">Clear Search</button>
+        </div>
+      </section>
+
+      <section id="favorites-section" class="movie-section">
+        <div class="section-header favorites-header">
+          <h2>Favorites <span id="favorite-count" class="badge">0 favorites</span></h2>
+        </div>
+        <div id="favorites-grid" class="favorites-row"></div>
+      </section>
+
+      <section id="movies-section" class="movie-section">
+        <div class="section-header">
+          <h2 id="movies-heading">Popular Movies</h2>
+        </div>
+        <div id="movies-grid" class="movies-grid"></div>
+      </section>
+    </section>
+
+    <section id="detail-page" class="detail-page hidden">
+      <button id="back-button" class="back-btn">← Back</button>
+      <div id="detail-backdrop" class="detail-backdrop"></div>
+      <div class="detail-body">
+        <div class="detail-summary">
+          <h1 id="detail-title"></h1>
+          <div class="detail-meta">
+            <span id="detail-year"></span>
+            <span id="detail-runtime"></span>
+            <span id="detail-rating"></span>
+          </div>
+          <div id="detail-genres" class="genre-chips"></div>
+          <p id="detail-overview"></p>
+          <div id="trailer-row" class="trailer-row"></div>
+        </div>
+
+        <div class="detail-extra">
+          <div class="detail-block">
+            <h3>Top Cast</h3>
+            <div id="cast-list" class="cast-list"></div>
+          </div>
+          <div class="detail-block">
+            <h3>Similar Movies</h3>
+            <div id="similar-row" class="similar-row"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="loader" class="loader hidden">
+    <div class="spinner"></div>
+    <span>Loading movies...</span>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
