@@ -7,7 +7,7 @@ Designed as a portfolio project to demonstrate real-world frontend development s
 
 ## 🚀 Live Demo
 
-👉 https://your-username.github.io/movie-app
+👉 https://kerimcanugurlu.github.io/MOVIE-APP/
 
 ---
 
